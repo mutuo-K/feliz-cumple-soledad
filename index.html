@@ -1,0 +1,66 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Feliz Cumpleaños Soledad</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap');
+    body {
+      margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg,#ffe3f1,#fff7e6,#e8f7ff);
+      font-family: 'Poppins', sans-serif; overflow: hidden;
+    }
+    .card {
+      background: rgba(255,255,255,0.9); border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      max-width: 800px; width: 90%; padding: 40px; position: relative; text-align: center;
+    }
+    .card h1 { margin: 0; font-size: 3em; color: #322; }
+    .card h2 { margin-top: 10px; font-size: 1.5em; color: #ff6fa3; }
+    .message { margin-top: 25px; font-size: 1.2em; color: #444; line-height: 1.5; }
+    .signature { margin-top: 30px; font-size: 1.1em; font-weight: 600; color: #5a2d6b; }
+    .confetti { position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; }
+    .confetti div { position: absolute; width: 8px; height: 16px; opacity: 0.8; border-radius: 4px;
+                     animation: fall 3s linear infinite; }
+    @keyframes fall {
+      0% { transform: translateY(-20vh) rotate(0deg); }
+      100% { transform: translateY(120vh) rotate(360deg); }
+    }
+    footer { margin-top: 20px; font-size: 0.9em; color: #666; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>¡Feliz cumpleaños, Soledad!</h1>
+    <h2>Te quiero mucho 🎂🌸</h2>
+    <div class="message">
+      Hoy celebro tu vida y la alegría que traes a quienes te rodean.<br>
+      Que este año esté lleno de amor, salud y éxitos.<br>
+      Gracias por ser increíble.
+    </div>
+    <div class="signature">Con cariño, Fran.</div>
+    <audio autoplay loop>
+      <source src="valicha.mp3" type="audio/mpeg">
+      Tu navegador no soporta audio HTML5.
+    </audio>
+    <div class="confetti" id="confetti"></div>
+    <footer>🎵 Música: Valicha - William Luna</footer>
+  </div>
+
+  <script>
+    const confetti = document.getElementById('confetti');
+    const cantidad = 40;
+    for (let i = 0; i < cantidad; i++) {
+      const elem = document.createElement('div');
+      const size = Math.random() * 8 + 4;
+      elem.style.width = size + 'px';
+      elem.style.height = (size * 2) + 'px';
+      elem.style.left = Math.random() * 100 + '%';
+      elem.style.background = `hsl(${Math.random() * 360},70%,60%)`;
+      elem.style.animationDelay = (Math.random() * 3) + 's';
+      confetti.appendChild(elem);
+    }
+  </script>
+</body>
+</html>
